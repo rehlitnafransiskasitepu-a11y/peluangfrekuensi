@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Peluang & Frekuensi Harapan — Matematika SMA Kelas X</title>
+  <style>
+    /* =====================================================================
+       1. VARIABEL TEMA & GAYA DASAR LABORATORIUM PELUANG
+       ===================================================================== */
+    :root {
+      --bg-utama: #0f172a;
+      --bg-kartu: #1e293b;
+      --bg-subkartu: #0f172a;
+      --garis: #334155;
+      --primer: #8b5cf6;
+      --primer-terang: #a78bfa;
+      --primer-redup: rgba(139, 92, 246, 0.18);
+      --aksen-cyan: #06b6d4;
+      --aksen-emas: #f59e0b;
+      --hijau: #10b981;
+      --merah: #f43f5e;
+      --teks-utama: #f8fafc;
+      --teks-sekunder: #94a3b8;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 48%, #090d16 100%);
+      color: var(--teks-utama);
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .wadah-utama {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       2. HEADER & NAVIGASI TAB
+       ===================================================================== */
+    .header-lab {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-kartu);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .identitas-app {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ikon-app {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+    }
+
+    .identitas-app h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .identitas-app p {
+      font-size: 0.8rem;
+      color: var(--teks-sekunder);
+    }
+
+    .kontrol-kanan {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lencana-xp {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .tombol-suara {
+      background: var(--bg-subkartu);
+      border: 1px solid var(--garis);
+      color: var(--teks-utama);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .tombol-suara:hover {
+      border-color: var(--primer-terang);
+    }
+
+    .tombol-suara.bisu {
+      opacity: 0.55;
+    }
+
+    /* Bilah Tab */
+    .bilah-tab {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .bilah-tab {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tombol-tab {
+      background: var(--bg-kartu);
+      border: 1.5px solid var(--garis);
+      color: var(--teks-sekunder);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tombol-tab:hover {
+      border-color: var(--primer);
+      color: var(--teks-utama);
+    }
+
+    .tombol-tab.aktif {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.22));
+      border-color: var(--primer-terang);
+      color: #ffffff;
+    }
+
+    .sembunyi {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       3. TATA LETAK GRID SIMULASI UTAMA
+       ===================================================================== */
+    .grid-lab {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .grid-lab {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kartu {
+      background: var(--bg-kartu);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    }
+
+    .judul-bagian {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primer-terang);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grup-kontrol {
+      margin-bottom: 14px;
+    }
+
+    .grup-kontrol label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teks-sekunder);
+      margin-bottom: 6px;
+    }
+
+    /* Pilihan Objek Percobaan */
+    .grid-objek {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tombol-objek {
+      background: var(--bg-subkartu);
+      border: 1.5px solid var(--garis);
+      color: var(--teks-utama);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .tombol-objek strong {
+      display: block;
+      font-size: 0.84rem;
+    }
+
+    .tombol-objek span {
+      font-size: 0.72rem;
+      color: var(--teks-sekunder);
+    }
+
+    .tombol-objek.aktif {
+      border-color: var(--primer-terang);
+      background: var(--primer-redup);
+    }
+
+    select, input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      background: var(--bg-subkartu);
+      border: 1.5px solid var(--garis);
+      color: var(--teks-utama);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primer-terang);
+    }
+
+    /* Kontrol Kecepatan & Tombol Eksekusi */
+    .pilihan-kecepatan {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tombol-speed {
+      background: var(--bg-subkartu);
+      border: 1px solid var(--garis);
+      color: var(--teks-sekunder);
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tombol-speed.aktif {
+      border-color: var(--aksen-cyan);
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.16);
+    }
+
+    .grid-tombol-aksi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tombol-aksi {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .tombol-aksi:hover {
+      opacity: 0.92;
+    }
+
+    .tombol-aksi:active {
+      transform: scale(0.98);
+    }
+
+    .btn-1x { background: #3b82f6; }
+    .btn-10x { background: #8b5cf6; }
+    .btn-100x { background: #0d9488; }
+    .btn-auto { background: #d97706; }
+    .btn-auto.berjalan { background: #10b981; }
+    .btn-reset {
+      grid-column: 1 / -1;
+      background: #334155;
+      color: #e2e8f0;
+    }
+
+    /* =====================================================================
+       4. PANEL KANAN: VISUALISASI OBJEK, RUANG SAMPEL & GRAFIK PERBANDINGAN
+       ===================================================================== */
+    .kolom-kanan {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .baris-atas-visual {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .baris-atas-visual {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Arena Animasi Percobaan */
+    .arena-objek {
+      background: radial-gradient(circle at center, #1e1b4b 0%, #090d16 100%);
+      border: 1px solid var(--garis);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 205px;
+      text-align: center;
+      position: relative;
+    }
+
+    .visual-hasil {
+      font-size: 3.1rem;
+      font-weight: 900;
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease;
+    }
+
+    .visual-hasil.goyang {
+      animation: kocokObjek 0.25s ease;
+    }
+
+    @keyframes kocokObjek {
+      0% { transform: scale(0.85) rotate(-8deg); }
+      50% { transform: scale(1.12) rotate(8deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .label-hasil-terakhir {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-top: 6px;
+    }
+
+    .badge-kejadian {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--teks-sekunder);
+    }
+
+    .badge-kejadian.sukses {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    /* Kartu Matematika Peluang & Ruang Sampel */
+    .grid-statistik-teori {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kotak-stat {
+      background: var(--bg-subkartu);
+      border: 1px solid var(--garis);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .kotak-stat span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--teks-sekunder);
+    }
+
+    .kotak-stat strong {
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .wadah-ruang-sampel {
+      background: var(--bg-subkartu);
+      border: 1px solid var(--garis);
+      border-radius: 10px;
+      padding: 10px 12px;
+      max-height: 112px;
+      overflow-y: auto;
+    }
+
+    .daftar-chip-sampel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .chip-sampel {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: var(--teks-sekunder);
+    }
+
+    .chip-sampel.kejadian-a {
+      background: rgba(139, 92, 246, 0.25);
+      border-color: var(--primer-terang);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Perbandingan Utama: Frekuensi Harapan vs Hasil Nyata */
+    .grid-perbandingan {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-perbandingan {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kartu-metrik {
+      background: var(--bg-subkartu);
+      border: 1px solid var(--garis);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kartu-metrik.harapan {
+      border-top: 3px solid var(--aksen-cyan);
+    }
+
+    .kartu-metrik.nyata {
+      border-top: 3px solid var(--primer-terang);
+    }
+
+    .kartu-metrik.selisih {
+      border-top: 3px solid var(--aksen-emas);
+    }
+
+    .kartu-metrik .judul-m {
+      font-size: 0.74rem;
+      color: var(--teks-sekunder);
+      font-weight: 700;
+    }
+
+    .kartu-metrik .angka-m {
+      font-size: 1.38rem;
+      font-weight: 900;
+      margin: 2px 0;
+    }
+
+    .kartu-metrik .rumus-m {
+      font-size: 0.72rem;
+      color: var(--teks-sekunder);
+    }
+
+    /* Kanvas Grafik Batang Perbandingan */
+    #kanvas-grafik {
+      width: 100%;
+      height: 220px;
+      background: var(--bg-subkartu);
+      border: 1px solid var(--garis);
+      border-radius: 12px;
+      display: block;
+    }
+
+    .catatan-hukum {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--teks-sekunder);
+      background: rgba(6, 182, 212, 0.1);
+      border-left: 3px solid var(--aksen-cyan);
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    /* =====================================================================
+       5. TAB MODUL KONSEP MATEMATIKA SMA KELAS X
+       ===================================================================== */
+    .grid-materi {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-materi {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tag-materi {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primer-redup);
+      color: var(--primer-terang);
+      margin-bottom: 8px;
+    }
+
+    .kotak-rumus {
+      background: var(--bg-subkartu);
+      border: 1px dashed var(--aksen-cyan);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-family: Consolas, monospace;
+      font-size: 0.86rem;
+      color: #67e8f9;
+    }
+
+    /* =====================================================================
+       6. TAB TANTANGAN KUIS PELUANG & FREKUENSI HARAPAN
+       ===================================================================== */
+    .wadah-kuis {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .opsi-kuis {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subkartu);
+      border: 1.5px solid var(--garis);
+      color: var(--teks-utama);
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 9px;
+      transition: all 0.15s;
+    }
+
+    .opsi-kuis:hover:not(:disabled) {
+      border-color: var(--primer-terang);
+      background: var(--primer-redup);
+    }
+
+    .opsi-kuis.benar {
+      border-color: var(--hijau);
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .opsi-kuis.salah {
+      border-color: var(--merah);
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+
+    .umpan-balik {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin: 10px 0 14px;
+    }
+
+    .umpan-balik.benar {
+      background: rgba(16, 185, 129, 0.16);
+      border-left: 4px solid var(--hijau);
+      color: #a7f3d0;
+    }
+
+    .umpan-balik.salah {
+      background: rgba(244, 63, 94, 0.16);
+      border-left: 4px solid var(--merah);
+      color: #fecdd3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wadah-utama">
+    <!-- ===================================================================
+         HEADER APLIKASI
+         =================================================================== -->
+    <header class="header-lab">
+      <div class="identitas-app">
+        <div class="ikon-app" aria-hidden="true">🎲</div>
+        <div>
+          <h1>Lab Peluang &amp; Frekuensi Harapan</h1>
+          <p>Simulasi Teori Peluang &amp; Hukum Bilangan Besar &bull; Matematika SMA Kelas X</p>
+        </div>
+      </div>
+
+      <div class="kontrol-kanan">
+        <div class="lencana-xp" id="skor-xp">⭐ 0 XP</div>
+        <button type="button" id="tombol-suara" class="tombol-suara">
+          <span id="ikon-suara">🔊</span>
+          <span id="label-suara">Suara Aktif</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         NAVIGASI 3 TAB UTAMA
+         =================================================================== -->
+    <nav class="bilah-tab">
+      <button type="button" class="tombol-tab aktif" data-tab="panel-simulasi">
+        🧪 Mesin Simulasi &amp; Grafik
+      </button>
+      <button type="button" class="tombol-tab" data-tab="panel-materi">
+        📘 Konsep Peluang &amp; Rumus
+      </button>
+      <button type="button" class="tombol-tab" data-tab="panel-kuis">
+        🎯 Latihan Soal &amp; Analisis
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         PANEL 1: MESIN SIMULASI INTERAKTIF
+         =================================================================== -->
+    <main id="panel-simulasi" class="panel-utama">
+      <div class="grid-lab">
+        <!-- Kolom Kiri: Pengaturan Eksperimen -->
+        <aside class="kartu">
+          <div class="judul-bagian">⚙️ Pengaturan Percobaan</div>
+
+          <div class="grup-kontrol">
+            <label>1. Pilih Objek Percobaan Acak</label>
+            <div class="grid-objek" id="pilihan-objek">
+              <button type="button" class="tombol-objek aktif" data-objek="koin1">
+                <strong>🪙 1 Koin</strong>
+                <span>n(S) = 2</span>
+              </button>
+              <button type="button" class="tombol-objek" data-objek="koin2">
+                <strong>🪙🪙 2 Koin</strong>
+                <span>n(S) = 4</span>
+              </button>
+              <button type="button" class="tombol-objek" data-objek="dadu1">
+                <strong>🎲 1 Dadu</strong>
+                <span>n(S) = 6</span>
+              </button>
+              <button type="button" class="tombol-objek" data-objek="dadu2">
+                <strong>🎲🎲 2 Dadu</strong>
+                <span>n(S) = 36</span>
+              </button>
+              <button type="button" class="tombol-objek" data-objek="bola" style="grid-column: 1 / -1;">
+                <strong>🎱 Kantong Bola Warna (3 Merah, 2 Biru, 1 Hijau)</strong>
+                <span>n(S) = 6 bola terambil acak dengan pengembalian</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grup-kontrol">
+            <label for="pilih-kejadian">2. Tentukan Kejadian yang Diamati (Kejadian A)</label>
+            <select id="pilih-kejadian"></select>
+          </div>
+
+          <div class="grup-kontrol">
+            <label>3. Kecepatan Simulasi Otomatis</label>
+            <div class="pilihan-kecepatan" id="pilihan-kecepatan">
+              <button type="button" class="tombol-speed" data-ms="450">🐢 Lambat</button>
+              <button type="button" class="tombol-speed aktif" data-ms="120">⚡ Normal</button>
+              <button type="button" class="tombol-speed" data-ms="18">🚀 Turbo</button>
+            </div>
+          </div>
+
+          <div class="grup-kontrol" style="margin-bottom: 0;">
+            <label>4. Jalankan Eksperimen (Percobaan N)</label>
+            <div class="grid-tombol-aksi">
+              <button type="button" class="tombol-aksi btn-1x" id="btn-lempar-1">▶ Lempar 1x</button>
+              <button type="button" class="tombol-aksi btn-10x" id="btn-lempar-10">⏩ Lempar 10x</button>
+              <button type="button" class="tombol-aksi btn-100x" id="btn-lempar-100">⚡ Lempar 100x</button>
+              <button type="button" class="tombol-aksi btn-auto" id="btn-auto">🔄 Mulai Otomatis</button>
+              <button type="button" class="tombol-aksi btn-reset" id="btn-reset">🗑️ Reset Data Percobaan</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Kolom Kanan: Visualisasi, Ruang Sampel & Grafik Perbandingan -->
+        <div class="kolom-kanan">
+          <!-- Baris Atas: Arena Lemparan + Analisis Ruang Sampel -->
+          <div class="baris-atas-visual">
+            <div class="arena-objek">
+              <div style="font-size: 0.74rem; color: var(--teks-sekunder); font-weight: 700;">HASIL PERCOBAAN TERAKHIR</div>
+              <div class="visual-hasil" id="visual-hasil">🪙</div>
+              <div class="label-hasil-terakhir" id="teks-hasil-terakhir">Siap Menguji Peluang</div>
+              <div class="badge-kejadian" id="status-kejadian-terakhir">Klik tombol lempar untuk mulai</div>
+            </div>
+
+            <div class="kartu">
+              <div class="judul-bagian">📐 Ruang Sampel &amp; Peluang Teoretis</div>
+              <div class="grid-statistik-teori">
+                <div class="kotak-stat">
+                  <span>Ruang Sampel n(S)</span>
+                  <strong id="nilai-ns">2</strong>
+                </div>
+                <div class="kotak-stat">
+                  <span>Titik Kejadian n(A)</span>
+                  <strong id="nilai-na" style="color: var(--primer-terang);">1</strong>
+                </div>
+                <div class="kotak-stat">
+                  <span>Peluang P(A)</span>
+                  <strong id="nilai-pa" style="color: #67e8f9;">1/2 (0.50)</strong>
+                </div>
+              </div>
+
+              <div class="wadah-ruang-sampel">
+                <div style="font-size: 0.75rem; color: var(--teks-sekunder); font-weight: 700;">
+                  Anggota Ruang Sampel S <span style="color: var(--primer-terang);">(Ungu = Anggota Kejadian A)</span>:
+                </div>
+                <div class="daftar-chip-sampel" id="daftar-chip-sampel"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Baris Bawah: Perbandingan Frekuensi Harapan vs Hasil Nyata -->
+          <section class="kartu">
+            <div class="judul-bagian">📊 Perbandingan Frekuensi Harapan vs. Hasil Nyata (Empiris)</div>
+
+            <div class="grid-perbandingan">
+              <div class="kartu-metrik">
+                <div class="judul-m">TOTAL PERCOBAAN (N)</div>
+                <div class="angka-m" id="metrik-n">0</div>
+                <div class="rumus-m">Banyaknya kali percobaan</div>
+              </div>
+              <div class="kartu-metrik harapan">
+                <div class="judul-m">FREKUENSI HARAPAN Fh(A)</div>
+                <div class="angka-m" id="metrik-fh" style="color: #22d3ee;">0.0</div>
+                <div class="rumus-m">Rumus: P(A) &times; N</div>
+              </div>
+              <div class="kartu-metrik nyata">
+                <div class="judul-m">HASIL NYATA / EMPIRIS f(A)</div>
+                <div class="angka-m" id="metrik-nyata" style="color: #a78bfa;">0</div>
+                <div class="rumus-m">Kemunculan aktual kejadian A</div>
+              </div>
+              <div class="kartu-metrik selisih">
+                <div class="judul-m">PELUANG EMPIRIS vs TEORI</div>
+                <div class="angka-m" id="metrik-relatif" style="color: #fbbf24;">0.000</div>
+                <div class="rumus-m" id="ket-selisih">Target teoretis: 0.500</div>
+              </div>
+            </div>
+
+            <canvas id="kanvas-grafik"></canvas>
+
+            <div class="catatan-hukum" id="catatan-hukum">
+              💡 <strong>Hukum Bilangan Besar (Law of Large Numbers):</strong> Lakukan 100+ kali percobaan untuk melihat bagaimana batang <strong>Hasil Nyata (Ungu)</strong> perlahan mendekati garis/batang <strong>Frekuensi Harapan (Biru Toska)</strong>!
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         PANEL 2: MODUL MATERI PELUANG MATEMATIKA SMA KELAS X
+         =================================================================== -->
+    <section id="panel-materi" class="panel-utama sembunyi">
+      <div class="grid-materi">
+        <article class="kartu">
+          <span class="tag-materi">Konsep 1 &bull; Himpunan Hasil</span>
+          <h3>Ruang Sampel (S) dan Titik Sampel</h3>
+          <p style="font-size: 0.88rem; color: var(--teks-sekunder);">
+            <strong>Ruang Sampel (S)</strong> adalah himpunan dari semua hasil yang mungkin terjadi pada suatu percobaan acak, sedangkan anggota-anggotanya disebut <strong>titik sampel</strong>.
+          </p>
+          <div class="kotak-rumus">
+            &bull; 1 Koin: S = {A, G} &rarr; n(S) = 2<br/>
+            &bull; 2 Koin: S = {AA, AG, GA, GG} &rarr; n(S) = 2&sup2; = 4<br/>
+            &bull; 1 Dadu: S = {1, 2, 3, 4, 5, 6} &rarr; n(S) = 6<br/>
+            &bull; 2 Dadu: n(S) = 6 &times; 6 = 36 pasangan berurutan
+          </div>
+        </article>
+
+        <article class="kartu">
+          <span class="tag-materi">Konsep 2 &bull; Peluang Klasik</span>
+          <h3>Peluang Teoretis Suatu Kejadian P(A)</h3>
+          <p style="font-size: 0.88rem; color: var(--teks-sekunder);">
+            Jika setiap titik sampel dalam ruang sampel S memiliki kesempatan muncul yang sama, maka peluang teoretis kejadian A dirumuskan sebagai:
+          </p>
+          <div class="kotak-rumus">
+            P(A) = n(A) / n(S)<br/>
+            Kisaran nilai peluang: 0 &le; P(A) &le; 1
+          </div>
+          <p style="font-size: 0.84rem; color: var(--teks-sekunder);">
+            Jika P(A) = 0, kejadian A mustahil terjadi. Jika P(A) = 1, kejadian A pasti terjadi.
+          </p>
+        </article>
+
+        <article class="kartu">
+          <span class="tag-materi">Konsep 3 &bull; Ekspektasi Percobaan</span>
+          <h3>Frekuensi Harapan Fh(A)</h3>
+          <p style="font-size: 0.88rem; color: var(--teks-sekunder);">
+            <strong>Frekuensi Harapan</strong> adalah banyaknya kemunculan yang diharapkan dari suatu kejadian A apabila percobaan dilakukan sebanyak <strong>N</strong> kali.
+          </p>
+          <div class="kotak-rumus">
+            Fh(A) = P(A) &times; N
+          </div>
+          <p style="font-size: 0.84rem; color: var(--teks-sekunder);">
+            <em>Contoh:</em> Sebuah dadu dilempar 120 kali. Peluang muncul mata dadu genap P(A) = 3/6 = 1/2, maka Fh(A) = 1/2 &times; 120 = <strong>60 kali</strong>.
+          </p>
+        </article>
+
+        <article class="kartu">
+          <span class="tag-materi">Konsep 4 &bull; Statistika &amp; Simulasi</span>
+          <h3>Frekuensi Relatif (Empiris) vs. Peluang Teoretis</h3>
+          <p style="font-size: 0.88rem; color: var(--teks-sekunder);">
+            Dalam eksperimen nyata, jumlah kemunculan kejadian A (<em>hasil empiris</em>) jarang sama persis dengan Fh(A) pada jumlah lemparan sedikit (misalnya N = 10).
+          </p>
+          <div class="kotak-rumus">
+            Frekuensi Relatif fr(A) = f(A) / N
+          </div>
+          <p style="font-size: 0.84rem; color: var(--teks-sekunder);">
+            Namun, berdasarkan <strong>Hukum Bilangan Besar</strong>, semakin besar nilai N (ratusan hingga ribuan percobaan), nilai fr(A) akan semakin mendekati peluang teoretis P(A).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PANEL 3: LATIHAN SOAL & ANALISIS
+         =================================================================== -->
+    <section id="panel-kuis" class="panel-utama sembunyi">
+      <div class="kartu wadah-kuis">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--garis); padding-bottom: 12px; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 1.06rem;">🎯 Uji Pemahaman Peluang &amp; Frekuensi Harapan</h2>
+            <p style="font-size: 0.82rem; color: var(--teks-sekunder);">Selesaikan soal aplikasi Matematika SMA Kelas X (+20 XP per soal benar)</p>
+          </div>
+          <span class="lencana-xp" id="nomor-soal">Soal 1 / 5</span>
+        </div>
+
+        <div id="teks-soal" style="font-size: 1.02rem; font-weight: 700; margin-bottom: 14px;">Memuat soal...</div>
+        <div id="wadah-opsi"></div>
+        <div id="umpan-balik" class="umpan-balik sembunyi"></div>
+
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="button" class="tombol-aksi btn-10x" id="btn-soal-berikutnya">Soal Berikutnya &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. GENERATOR EFEK SUARA SINTETIS (WEB AUDIO API - TANPA FILE LUAR)
+       ===================================================================== */
+    class MesinSuaraPeluang {
+      constructor() {
+        this.aktif = true;
+        this.ctx = null;
+      }
+
+      siapkan() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      alihSuara() {
+        this.aktif = !this.aktif;
+        if (this.aktif) {
+          this.siapkan();
+          this.klik();
+        }
+        return this.aktif;
+      }
+
+      nada(frek, durasi, tipe = 'sine', vol = 0.12, tunda = 0) {
+        if (!this.aktif) return;
+        this.siapkan();
+        if (!this.ctx) return;
+
+        const mulai = this.ctx.currentTime + tunda;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = tipe;
+        osc.frequency.setValueAtTime(frek, mulai);
+        gain.gain.setValueAtTime(vol, mulai);
+        gain.gain.exponentialRampToValueAtTime(0.001, mulai + durasi);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(mulai);
+        osc.stop(mulai + durasi);
+      }
+
+      klik() {
+        this.nada(540, 0.05, 'triangle', 0.1, 0);
+      }
+
+      lempar(sukses) {
+        if (sukses) {
+          this.nada(660, 0.07, 'triangle', 0.11, 0);
+          this.nada(880, 0.11, 'triangle', 0.12, 0.05);
+        } else {
+          this.nada(320, 0.06, 'sine', 0.08, 0);
+        }
+      }
+
+      borongan() {
+        this.nada(440, 0.08, 'triangle', 0.11, 0);
+        this.nada(554.37, 0.08, 'triangle', 0.11, 0.06);
+        this.nada(659.25, 0.14, 'triangle', 0.13, 0.12);
+      }
+
+      benar() {
+        this.nada(523.25, 0.1, 'triangle', 0.15, 0);
+        this.nada(659.25, 0.1, 'triangle', 0.15, 0.08);
+        this.nada(783.99, 0.2, 'triangle', 0.17, 0.16);
+      }
+
+      salah() {
+        this.nada(230, 0.14, 'sawtooth', 0.09, 0);
+        this.nada(180, 0.22, 'sawtooth', 0.09, 0.11);
+      }
+    }
+
+    const suara = new MesinSuaraPeluang();
+
+    /* =====================================================================
+       2. DEFINISI OBJEK PERCOBAAN, RUANG SAMPEL & KEJADIAN A
+       ===================================================================== */
+    const DADU_UNICODE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
+    const KONFIGURASI_OBJEK = {
+      koin1: {
+        nama: '1 Koin Seimbang',
+        ruangSampel: [
+          { id: 'A', label: 'Angka (A)', ikon: '🪙 A' },
+          { id: 'G', label: 'Gambar (G)', ikon: '🦅 G' }
+        ],
+        kejadian: [
+          { id: 'angka', nama: 'Muncul sisi Angka (A)', cek: (h) => h.id === 'A' },
+          { id: 'gambar', nama: 'Muncul sisi Gambar (G)', cek: (h) => h.id === 'G' }
+        ]
+      },
+      koin2: {
+        nama: '2 Koin Seimbang',
+        ruangSampel: [
+          { id: 'AA', label: 'AA (2 Angka)', ikon: '🪙🪙' },
+          { id: 'AG', label: 'AG (Angka-Gambar)', ikon: '🪙🦅' },
+          { id: 'GA', label: 'GA (Gambar-Angka)', ikon: '🦅🪙' },
+          { id: 'GG', label: 'GG (2 Gambar)', ikon: '🦅🦅' }
+        ],
+        kejadian: [
+          { id: '2angka', nama: 'Muncul keduanya Angka {AA}', cek: (h) => h.id === 'AA' },
+          { id: 'min1angka', nama: 'Muncul minimal 1 Angka {AA, AG, GA}', cek: (h) => h.id.includes('A') },
+          { id: 'sama', nama: 'Muncul dua sisi sama {AA, GG}', cek: (h) => h.id === 'AA' || h.id === 'GG' },
+          { id: 'beda', nama: 'Muncul dua sisi berbeda {AG, GA}', cek: (h) => h.id === 'AG' || h.id === 'GA' }
+        ]
+      },
+      dadu1: {
+        nama: '1 Dadu Bersisi 6',
+        ruangSampel: [1, 2, 3, 4, 5, 6].map((n) => ({
+          id: String(n),
+          label: `Mata ${n}`,
+          ikon: DADU_UNICODE[n]
+        })),
+        kejadian: [
+          { id: 'genap', nama: 'Muncul mata dadu genap {2, 4, 6}', cek: (h) => Number(h.id) % 2 === 0 },
+          { id: 'prima', nama: 'Muncul mata dadu prima {2, 3, 5}', cek: (h) => [2, 3, 5].includes(Number(h.id)) },
+          { id: 'lebih4', nama: 'Muncul mata dadu > 4 {5, 6}', cek: (h) => Number(h.id) > 4 },
+          { id: 'angka6', nama: 'Muncul mata dadu 6 {6}', cek: (h) => Number(h.id) === 6 }
+        ]
+      },
+      dadu2: {
+        nama: '2 Dadu Bersisi 6',
+        ruangSampel: (() => {
+          const daftar = [];
+          for (let i = 1; i <= 6; i++) {
+            for (let j = 1; j <= 6; j++) {
+              daftar.push({
+                id: `${i},${j}`,
+                label: `(${i},${j})`,
+                ikon: `${DADU_UNICODE[i]}${DADU_UNICODE[j]}`,
+                jumlah: i + j,
+                d1: i,
+                d2: j
+              });
+            }
+          }
+          return daftar;
+        })(),
+        kejadian: [
+          { id: 'jumlah7', nama: 'Jumlah kedua mata dadu = 7', cek: (h) => h.jumlah === 7 },
+          { id: 'kembar', nama: 'Mata dadu kembar {(1,1) s.d. (6,6)}', cek: (h) => h.d1 === h.d2 },
+          { id: 'jumlahMin10', nama: 'Jumlah kedua mata dadu ≥ 10', cek: (h) => h.jumlah >= 10 },
+          { id: 'jumlah2', nama: 'Jumlah kedua mata dadu = 2 {(1,1)}', cek: (h) => h.jumlah === 2 }
+        ]
+      },
+      bola: {
+        nama: 'Kantong 6 Bola Warna',
+        ruangSampel: [
+          { id: 'M1', label: 'Merah 1', ikon: '🔴', warna: 'Merah' },
+          { id: 'M2', label: 'Merah 2', ikon: '🔴', warna: 'Merah' },
+          { id: 'M3', label: 'Merah 3', ikon: '🔴', warna: 'Merah' },
+          { id: 'B1', label: 'Biru 1', ikon: '🔵', warna: 'Biru' },
+          { id: 'B2', label: 'Biru 2', ikon: '🔵', warna: 'Biru' },
+          { id: 'H1', label: 'Hijau 1', ikon: '🟢', warna: 'Hijau' }
+        ],
+        kejadian: [
+          { id: 'merah', nama: 'Terambil bola Merah (3/6)', cek: (h) => h.warna === 'Merah' },
+          { id: 'biru', nama: 'Terambil bola Biru (2/6)', cek: (h) => h.warna === 'Biru' },
+          { id: 'hijau', nama: 'Terambil bola Hijau (1/6)', cek: (h) => h.warna === 'Hijau' },
+          { id: 'bukanMerah', nama: 'Terambil bukan bola Merah (3/6)', cek: (h) => h.warna !== 'Merah' }
+        ]
+      }
+    };
+
+    /* =====================================================================
+       3. STATE SIMULASI & SISTEM POIN XP
+       ===================================================================== */
+    const state = {
+      objekAktif: 'koin1',
+      kejadianAktifIdx: 0,
+      kecepatanMs: 120,
+      timerOtomatis: null,
+      totalN: 0,
+      jumlahKejadianA: 0,
+      frekuensiTiapSampel: {} // Menyimpan hitungan kemunculan setiap anggota ruang sampel
+    };
+
+    let xpTotal = 0;
+    function tambahXP(poin) {
+      xpTotal += poin;
+      document.getElementById('skor-xp').textContent = `⭐ ${xpTotal} XP`;
+    }
+
+    /* =====================================================================
+       4. INISIALISASI ANTARMUKA & EVENT KONTROL
+       ===================================================================== */
+    document.getElementById('tombol-suara').addEventListener('click', () => {
+      const nyala = suara.alihSuara();
+      document.getElementById('ikon-suara').textContent = nyala ? '🔊' : '🔇';
+      document.getElementById('label-suara').textContent = nyala ? 'Suara Aktif' : 'Suara Bisu';
+      document.getElementById('tombol-suara').classList.toggle('bisu', !nyala);
+    });
+
+    // Navigasi Tab
+    let sudahBukaMateri = false;
+    document.querySelectorAll('.tombol-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        suara.klik();
+        hentikanOtomatis();
+        document.querySelectorAll('.tombol-tab').forEach((b) => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
+
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.panel-utama').forEach((p) => {
+          p.classList.toggle('sembunyi', p.id !== target);
+        });
+
+        if (target === 'panel-simulasi') {
+          gambarGrafik();
+        } else if (target === 'panel-materi' && !sudahBukaMateri) {
+          sudahBukaMateri = true;
+          tambahXP(15);
+        }
+      });
+    });
+
+    // Pilih Objek Percobaan
+    document.querySelectorAll('.tombol-objek').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        suara.klik();
+        hentikanOtomatis();
+        document.querySelectorAll('.tombol-objek').forEach((b) => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
+
+        state.objekAktif = btn.dataset.objek;
+        state.kejadianAktifIdx = 0;
+        isiDropdownKejadian();
+        resetStatistik();
+      });
+    });
+
+    // Pilih Kejadian A
+    document.getElementById('pilih-kejadian').addEventListener('change', (e) => {
+      suara.klik();
+      hentikanOtomatis();
+      state.kejadianAktifIdx = parseInt(e.target.value, 10);
+      resetStatistik();
+    });
+
+    // Pilih Kecepatan Otomatis
+    document.querySelectorAll('.tombol-speed').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        suara.klik();
+        document.querySelectorAll('.tombol-speed').forEach((b) => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
+        state.kecepatanMs = parseInt(btn.dataset.ms, 10);
+
+        if (state.timerOtomatis) {
+          hentikanOtomatis();
+          mulaiOtomatis();
+        }
+      });
+    });
+
+    // Tombol Eksekusi Percobaan
+    document.getElementById('btn-lempar-1').addEventListener('click', () => {
+      hentikanOtomatis();
+      jalankanPercobaan(1, true);
+    });
+
+    document.getElementById('btn-lempar-10').addEventListener('click', () => {
+      hentikanOtomatis();
+      suara.borongan();
+      jalankanPercobaan(10, false);
+      tambahXP(5);
+    });
+
+    document.getElementById('btn-lempar-100').addEventListener('click', () => {
+      hentikanOtomatis();
+      suara.borongan();
+      jalankanPercobaan(100, false);
+      tambahXP(10);
+    });
+
+    document.getElementById('btn-auto').addEventListener('click', () => {
+      suara.klik();
+      if (state.timerOtomatis) {
+        hentikanOtomatis();
+      } else {
+        mulaiOtomatis();
+      }
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      suara.klik();
+      hentikanOtomatis();
+      resetStatistik();
+    });
+
+    function mulaiOtomatis() {
+      const btn = document.getElementById('btn-auto');
+      btn.classList.add('berjalan');
+      btn.textContent = '⏸️ Hentikan Otomatis';
+      state.timerOtomatis = setInterval(() => {
+        jalankanPercobaan(1, state.kecepatanMs >= 120);
+      }, state.kecepatanMs);
+    }
+
+    function hentikanOtomatis() {
+      if (state.timerOtomatis) {
+        clearInterval(state.timerOtomatis);
+        state.timerOtomatis = null;
+      }
+      const btn = document.getElementById('btn-auto');
+      btn.classList.remove('berjalan');
+      btn.textContent = '🔄 Mulai Otomatis';
+    }
+
+    /* =====================================================================
+       5. LOGIKA INTI PELUANG, RUANG SAMPEL & SIMULASI
+       ===================================================================== */
+    function isiDropdownKejadian() {
+      const obj = KONFIGURASI_OBJEK[state.objekAktif];
+      const select = document.getElementById('pilih-kejadian');
+      select.innerHTML = '';
+      obj.kejadian.forEach((kej, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = kej.nama;
+        select.appendChild(opt);
+      });
+    }
+
+    function dapatkanInfoTeori() {
+      const obj = KONFIGURASI_OBJEK[state.objekAktif];
+      const kej = obj.kejadian[state.kejadianAktifIdx];
+      const nS = obj.ruangSampel.length;
+      const anggotaA = obj.ruangSampel.filter((item) => kej.cek(item));
+      const nA = anggotaA.length;
+      const pA = nA / nS;
+      return { obj, kej, nS, nA, pA };
+    }
+
+    function fpb(a, b) {
+      return b === 0 ? a : fpb(b, a % b);
+    }
+
+    function resetStatistik() {
+      state.totalN = 0;
+      state.jumlahKejadianA = 0;
+      state.frekuensiTiapSampel = {};
+
+      const { obj, kej, nS, nA, pA } = dapatkanInfoTeori();
+      obj.ruangSampel.forEach((item) => {
+        state.frekuensiTiapSampel[item.id] = 0;
+      });
+
+      // Tampilkan info ruang sampel & peluang teoretis
+      document.getElementById('nilai-ns').textContent = nS;
+      document.getElementById('nilai-na').textContent = nA;
+      const pembagi = fpb(nA, nS);
+      document.getElementById('nilai-pa').textContent = `${nA / pembagi}/${nS / pembagi} (${pA.toFixed(2)})`;
+
+      // Render chip anggota ruang sampel
+      const wadahChip = document.getElementById('daftar-chip-sampel');
+      wadahChip.innerHTML = '';
+      obj.ruangSampel.forEach((item) => {
+        const chip = document.createElement('span');
+        const masukA = kej.cek(item);
+        chip.className = `chip-sampel ${masukA ? 'kejadian-a' : ''}`;
+        chip.textContent = item.label;
+        wadahChip.appendChild(chip);
+      });
+
+      // Reset tampilan arena hasil
+      document.getElementById('visual-hasil').textContent = obj.ruangSampel[0].ikon;
+      document.getElementById('teks-hasil-terakhir').textContent = 'Siap Menguji Peluang';
+      const elBadge = document.getElementById('status-kejadian-terakhir');
+      elBadge.className = 'badge-kejadian';
+      elBadge.textContent = 'Klik tombol lempar untuk mulai';
+
+      perbaruiMetrikDanGrafik();
+    }
+
+    function jalankanPercobaan(jumlahKali, bunyikanSuara) {
+      const { obj, kej } = dapatkanInfoTeori();
+      const nS = obj.ruangSampel.length;
+      let hasilTerakhir = null;
+      let terakhirSukses = false;
+
+      for (let i = 0; i < jumlahKali; i++) {
+        const indeksAcak = Math.floor(Math.random() * nS);
+        hasilTerakhir = obj.ruangSampel[indeksAcak];
+        state.totalN++;
+        state.frekuensiTiapSampel[hasilTerakhir.id]++;
+
+        terakhirSukses = kej.cek(hasilTerakhir);
+        if (terakhirSukses) {
+          state.jumlahKejadianA++;
+        }
+      }
+
+      if (bunyikanSuara) {
+        suara.lempar(terakhirSukses);
+      }
+
+      // Perbarui animasi objek terakhir
+      const elVisual = document.getElementById('visual-hasil');
+      elVisual.textContent = hasilTerakhir.ikon;
+      elVisual.classList.remove('goyang');
+      void elVisual.offsetWidth; // Trigger ulang animasi CSS
+      elVisual.classList.add('goyang');
+
+      document.getElementById('teks-hasil-terakhir').textContent = `Hasil: ${hasilTerakhir.label}`;
+      const elBadge = document.getElementById('status-kejadian-terakhir');
+      if (terakhirSukses) {
+        elBadge.className = 'badge-kejadian sukses';
+        elBadge.textContent = '✅ Termasuk Kejadian A';
+      } else {
+        elBadge.className = 'badge-kejadian';
+        elBadge.textContent = '⚪ Bukan Kejadian A';
+      }
+
+      perbaruiMetrikDanGrafik();
+    }
+
+    function perbaruiMetrikDanGrafik() {
+      const { pA } = dapatkanInfoTeori();
+      const N = state.totalN;
+      const fh = pA * N;
+      const nyata = state.jumlahKejadianA;
+      const frRelatif = N > 0 ? nyata / N : 0;
+
+      document.getElementById('metrik-n').textContent = N.toLocaleString('id-ID');
+      document.getElementById('metrik-fh').textContent = fh.toFixed(1);
+      document.getElementById('metrik-nyata').textContent = nyata.toLocaleString('id-ID');
+      document.getElementById('metrik-relatif').textContent = frRelatif.toFixed(3);
+      document.getElementById('ket-selisih').textContent = `Target teoretis P(A): ${pA.toFixed(3)}`;
+
+      // Pembaruan narasi analisis hukum bilangan besar
+      const elCatatan = document.getElementById('catatan-hukum');
+      if (N === 0) {
+        elCatatan.innerHTML = '💡 <strong>Hukum Bilangan Besar:</strong> Lakukan percobaan berulang untuk membandingkan <strong>Frekuensi Harapan Fh(A)</strong> dengan <strong>Hasil Nyata f(A)</strong>.';
+      } else {
+        const selisihPeluang = Math.abs(frRelatif - pA).toFixed(3);
+        elCatatan.innerHTML = `📈 <strong>Analisis N = ${N}:</strong> Peluang empiris saat ini <strong>${frRelatif.toFixed(3)}</strong> (selisih <strong>${selisihPeluang}</strong> dari peluang teoretis <strong>${pA.toFixed(3)}</strong>). Semakin besar N, selisih ini cenderung mengecil!`;
+      }
+
+      gambarGrafik();
+    }
+
+    /* =====================================================================
+       6. GRAFIK BATANG PERBANDINGAN FREKUENSI HARAPAN VS HASIL NYATA
+       ===================================================================== */
+    function gambarGrafik() {
+      const kanvas = document.getElementById('kanvas-grafik');
+      const rect = kanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      kanvas.width = rect.width * dpr;
+      kanvas.height = 220 * dpr;
+
+      const ctx = kanvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const w = rect.width;
+      const h = 220;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const { pA } = dapatkanInfoTeori();
+      const N = state.totalN;
+      const fhA = pA * N;
+      const nyataA = state.jumlahKejadianA;
+
+      const fhBukanA = (1 - pA) * N;
+      const nyataBukanA = N - nyataA;
+
+      const nilaiMaks = Math.max(10, fhA, nyataA, fhBukanA, nyataBukanA) * 1.22;
+      const areaBawah = h - 38;
+      const areaAtas = 28;
+      const tinggiGrafik = areaBawah - areaAtas;
+
+      // Garis dasar & kisi horizontal
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = areaBawah - (tinggiGrafik * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(45, y);
+        ctx.lineTo(w - 20, y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px Segoe UI, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round((nilaiMaks * i) / 4), 38, y + 4);
+      }
+
+      // Fungsi bantu menggambar sepasang batang
+      function gambarKelompokBatang(pusatX, nilaiHarapan, nilaiNyata, judulKelompok) {
+        const lebarBatang = Math.min(48, w * 0.11);
+        const jarak = 8;
+
+        // Batang 1: Frekuensi Harapan (Cyan)
+        const tHarapan = (nilaiHarapan / nilaiMaks) * tinggiGrafik;
+        const x1 = pusatX - lebarBatang - jarak / 2;
+        const y1 = areaBawah - tHarapan;
+        ctx.fillStyle = '#06b6d4';
+        ctx.fillRect(x1, y1, lebarBatang, tHarapan);
+
+        ctx.fillStyle = '#67e8f9';
+        ctx.font = 'bold 11px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(nilaiHarapan.toFixed(1), x1 + lebarBatang / 2, y1 - 6);
+
+        // Batang 2: Hasil Nyata (Ungu)
+        const tNyata = (nilaiNyata / nilaiMaks) * tinggiGrafik;
+        const x2 = pusatX + jarak / 2;
+        const y2 = areaBawah - tNyata;
+        ctx.fillStyle = '#8b5cf6';
+        ctx.fillRect(x2, y2, lebarBatang, tNyata);
+
+        ctx.fillStyle = '#c4b5fd';
+        ctx.fillText(nilaiNyata, x2 + lebarBatang / 2, y2 - 6);
+
+        // Label Sumbu X
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px Segoe UI, sans-serif';
+        ctx.fillText(judulKelompok, pusatX, h - 14);
+      }
+
+      gambarKelompokBatang(w * 0.34, fhA, nyataA, 'Kejadian A (Target)');
+      gambarKelompokBatang(w * 0.72, fhBukanA, nyataBukanA, 'Komplemen Aᶜ (Bukan A)');
+
+      // Legenda kecil di kanan atas grafik
+      ctx.fillStyle = '#06b6d4';
+      ctx.fillRect(w - 235, 10, 10, 10);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Frekuensi Harapan', w - 220, 19);
+
+      ctx.fillStyle = '#8b5cf6';
+      ctx.fillRect(w - 110, 10, 10, 10);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Hasil Nyata', w - 95, 19);
+    }
+
+    /* =====================================================================
+       7. BANK LATIHAN SOAL PELUANG & FREKUENSI HARAPAN (SMA KELAS X)
+       ===================================================================== */
+    const BANK_SOAL_PELUANG = [
+      {
+        soal: "1. Dua buah uang logam dilempar undi secara bersamaan sebanyak 80 kali. Berapakah frekuensi harapan munculnya paling sedikit satu sisi Angka?",
+        opsi: [
+          "60 kali",
+          "40 kali",
+          "20 kali",
+          "50 kali"
+        ],
+        benar: 0,
+        pembahasan: "Ruang sampel 2 koin S = {AA, AG, GA, GG} sehingga n(S) = 4. Kejadian minimal 1 Angka A = {AA, AG, GA} dengan n(A) = 3. Maka P(A) = 3/4 dan Fh(A) = 3/4 × 80 = 60 kali."
+      },
+      {
+        soal: "2. Dua buah dadu bermata enam dilempar bersamaan sebanyak 180 kali. Frekuensi harapan munculnya mata dadu berjumlah 7 adalah...",
+        opsi: [
+          "30 kali",
+          "36 kali",
+          "25 kali",
+          "15 kali"
+        ],
+        benar: 0,
+        pembahasan: "Pada 2 dadu, n(S) = 36. Pasangan berjumlah 7 adalah {(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)} sehingga n(A) = 6. Peluang P(A) = 6/36 = 1/6, sehingga Fh(A) = 1/6 × 180 = 30 kali."
+      },
+      {
+        soal: "3. Dalam sebuah kantong terdapat 3 bola merah, 2 bola biru, dan 1 bola hijau. Jika diambil satu bola secara acak dengan pengembalian sebanyak 90 kali, berapa frekuensi harapan terambil bola bukan merah?",
+        opsi: [
+          "45 kali",
+          "30 kali",
+          "60 kali",
+          "15 kali"
+        ],
+        benar: 0,
+        pembahasan: "Total bola n(S) = 3 + 2 + 1 = 6. Bola bukan merah (biru atau hijau) berjumlah 2 + 1 = 3. Peluang P(Aᶜ) = 3/6 = 1/2, maka Fh(Aᶜ) = 1/2 × 90 = 45 kali."
+      },
+      {
+        soal: "4. Sebuah percobaan pelemparan 1 dadu dilakukan sebanyak 12 kali dan mata dadu 6 muncul sebanyak 4 kali. Mengapa hasil nyata (4 kali) berbeda dari frekuensi harapannya (2 kali)?",
+        opsi: [
+          "Karena jumlah percobaan N masih kecil sehingga fluktuasi acak masih besar; nilai akan mendekati peluang teoretis jika N diperbesar",
+          "Karena rumus frekuensi harapan Fh(A) = P(A) × N hanya berlaku untuk uang logam",
+          "Karena mata dadu 6 memiliki massa lebih berat daripada sisi lainnya",
+          "Karena peluang muncul mata dadu 6 berubah menjadi 4/12 secara permanen"
+        ],
+        benar: 0,
+        pembahasan: "Sesuai Hukum Bilangan Besar, pada percobaan berjumlah kecil hasil empiris dapat menyimpang dari ekspektasi teoretis, namun frekuensi relatifnya akan konvergen menuju P(A) saat N sangat besar."
+      },
+      {
+        soal: "5. Peluang seorang siswa SMA lolos seleksi olimpiade sains tingkat kabupaten adalah 0,15. Jika terdapat 200 siswa yang mengikuti seleksi tersebut, berapakah perkiraan banyak siswa yang tidak lolos?",
+        opsi: [
+          "170 siswa",
+          "30 siswa",
+          "150 siswa",
+          "185 siswa"
+        ],
+        benar: 0,
+        pembahasan: "Peluang komplemen (tidak lolos) adalah P(Aᶜ) = 1 - 0,15 = 0,85. Frekuensi harapan siswa tidak lolos = 0,85 × 200 = 170 siswa."
+      }
+    ];
+
+    let indeksSoal = 0;
+    let sudahJawab = false;
+
+    function muatSoal(i) {
+      indeksSoal = i;
+      sudahJawab = false;
+      const data = BANK_SOAL_PELUANG[i];
+
+      document.getElementById('nomor-soal').textContent = `Soal ${i + 1} / ${BANK_SOAL_PELUANG.length}`;
+      document.getElementById('teks-soal').textContent = data.soal;
+
+      const wadah = document.getElementById('wadah-opsi');
+      wadah.innerHTML = '';
+
+      const huruf = ['A', 'B', 'C', 'D'];
+      data.opsi.forEach((teks, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opsi-kuis';
+        btn.innerHTML = `<strong>${huruf[idx]}.</strong> ${teks}`;
+        btn.addEventListener('click', () => periksaSoal(idx, btn));
+        wadah.appendChild(btn);
+      });
+
+      document.getElementById('umpan-balik').classList.add('sembunyi');
+      document.getElementById('btn-soal-berikutnya').textContent =
+        i === BANK_SOAL_PELUANG.length - 1 ? 'Ulangi dari Soal 1 🔄' : 'Soal Berikutnya →';
+    }
+
+    function periksaSoal(pilihan, tombol) {
+      if (sudahJawab) return;
+      sudahJawab = true;
+
+      const data = BANK_SOAL_PELUANG[indeksSoal];
+      document.querySelectorAll('.opsi-kuis').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === data.benar) b.classList.add('benar');
+      });
+
+      const elUmpan = document.getElementById('umpan-balik');
+      elUmpan.classList.remove('sembunyi', 'benar', 'salah');
+
+      if (pilihan === data.benar) {
+        suara.benar();
+        tambahXP(20);
+        elUmpan.classList.add('benar');
+        elUmpan.innerHTML = `<strong>✅ Tepat Sekali (+20 XP)!</strong><br/>${data.pembahasan}`;
+      } else {
+        suara.salah();
+        tombol.classList.add('salah');
+        elUmpan.classList.add('salah');
+        elUmpan.innerHTML = `<strong>❌ Kurang Tepat.</strong><br/>${data.pembahasan}`;
+      }
+    }
+
+    document.getElementById('btn-soal-berikutnya').addEventListener('click', () => {
+      suara.klik();
+      muatSoal((indeksSoal + 1) % BANK_SOAL_PELUANG.length);
+    });
+
+    // Responsif saat ukuran jendela berubah
+    window.addEventListener('resize', gambarGrafik);
+
+    // Inisialisasi awal
+    isiDropdownKejadian();
+    resetStatistik();
+    muatSoal(0);
+  </script>
+</body>
+</html>
